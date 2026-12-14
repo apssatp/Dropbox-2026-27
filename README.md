@@ -27,6 +27,8 @@ npx wrangler deploy --config wrangler.worker.jsonc --dry-run --outdir .wrangler/
 
 `npm run dev` serves the API; it deliberately does not bypass authentication for local development. `.dev.vars.example` documents local secret names. Do not place actual credentials in this repository or the chat. Browser regression tests use synthetic, in-memory API fixtures and do not contact Google.
 
+For an account-owner connection check while staff Access setup is pending, run `npx wrangler dev scripts/check-sheets.worker.js --config wrangler.worker.jsonc --remote --ip 127.0.0.1 --port 8788 --inspector-port 0 --show-interactive-dev-session=false`, then GET `http://127.0.0.1:8788/connection-check`. This temporary Cloudflare preview uses the existing encrypted Worker bindings and reports only connection flags, aggregate PEN quality and proposed schema changes. It performs no writes and returns no student records. Stop the process after checking. Never deploy this diagnostic entry point as the production Worker, expose its local port with a tunnel, or publish remote-preview access tokens. The deployed production API keeps its normal Access checks.
+
 ## Existing deployment configuration
 
 - Account: `571d01a8753864c5fd73205883e9c458`
