@@ -1,5 +1,9 @@
 # APSS Drop Box Student Tracking · 2026–27
 
+**[Open the application](https://apss-dropbox.pages.dev/)**
+
+The GitHub Pages address redirects to the Cloudflare-hosted application. This README is project documentation. Student access requires completion of Cloudflare Access setup.
+
 Vanilla HTML/CSS/JavaScript frontend on Cloudflare Pages. Existing `apss-dropbox-tracking` Worker handles every student read and write using Google Sheets REST v4 and service account RS256 OAuth. Master remains the student database. A SQLite-backed Durable Object stores only authorization, migration approvals, audit metadata, and write reconciliation hashes.
 
 The supplied requirements ended in the administrator permission list. Implemented role defaults below are explicit assumptions and can be changed before rollout.
