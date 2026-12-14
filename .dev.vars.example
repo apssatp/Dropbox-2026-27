@@ -1,0 +1,5 @@
+# Copy locally to .dev.vars. Never commit the real file or paste secrets into chat.
+GOOGLE_SERVICE_ACCOUNT={"client_email":"REPLACE","private_key":"REPLACE"}
+SPREADSHEET_ID=1FTlgPmlqrfooSo8fnBd_aJ6G4XWG5NjPytlRJDEyZP0
+SHEET_NAME=Master
+# Existing ADMIN_TOKEN is deliberately unused. There is no token-based bypass.
