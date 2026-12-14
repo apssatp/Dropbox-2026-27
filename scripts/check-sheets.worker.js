@@ -17,12 +17,12 @@ export default {
       const headers=(await sheets.values('1:1'))[0]||[],map=headerMap(headers),fields=SNAPSHOT_FIELDS.filter(h=>map.has(h));
       const ranges=await sheets.batchValues(fields.map(h=>`${col(map.get(h))}2:${col(map.get(h))}`));
       const snapshot=parseSnapshot(headers,Object.fromEntries(fields.map((h,i)=>[h,ranges[i]])));
-      const drive=await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(env.SPREADSHEET_ID)}?fields=capabilities(canEdit)`,{headers:{Authorization:`Bearer ${await sheets.token()}`}});
-      let editorAccess='unverified',driveCheckStatus=drive.status,driveCheckReason;
-      if(drive.ok)editorAccess=(await drive.json()).capabilities?.canEdit?'verified':'denied';
+      const drive=await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(env.SPREADSHEET_ID)}?fields=capabilities(canEdit),permissions(role,type,emailAddress)`,{headers:{Authorization:`Bearer ${await sheets.token()}`}});
+      let editorAccess='unverified',driveCheckStatus=drive.status,driveCheckReason,serviceAccountRole;
+      if(drive.ok){const data=await drive.json();editorAccess=data.capabilities?.canEdit?'verified':'denied';const accountEmail=JSON.parse(env.GOOGLE_SERVICE_ACCOUNT).client_email;serviceAccountRole=data.permissions?.find(p=>p.emailAddress===accountEmail)?.role;}
       else{const error=await drive.json().catch(()=>({})),reason=error.error?.details?.find(d=>d.reason)?.reason||error.error?.errors?.[0]?.reason;if(typeof reason==='string'&&/^[A-Za-z_]+$/.test(reason))driveCheckReason=reason;}
       let migration;try{migration=migrationPlan(headers,master.gridProperties.columnCount);}catch(e){migration={needsReview:true,message:e instanceof HttpError?e.message:'Schema review required.'};}
-      return reply({googleSheetsConnected:true,targetSpreadsheetMatches:true,masterSheetFound:true,gidMatches:true,editorAccess,driveCheckStatus,driveCheckReason,quality:snapshot.quality,migration,readOnly:true,studentDataReturned:false});
+      return reply({googleSheetsConnected:true,targetSpreadsheetMatches:true,masterSheetFound:true,gidMatches:true,editorAccess,serviceAccountRole,driveCheckStatus,driveCheckReason,quality:snapshot.quality,migration,readOnly:true,studentDataReturned:false});
     }catch(e){return reply({googleSheetsConnected:false,error:e instanceof HttpError?e.message:'Connection check failed. Review the encrypted service-account configuration.',readOnly:true},e instanceof HttpError?e.status:500);}
   }
 };
