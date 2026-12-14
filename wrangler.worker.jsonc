@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "apss-dropbox-tracking",
+  "account_id": "571d01a8753864c5fd73205883e9c458",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-13",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "SHEET_GID": "38446499",
+    "ACCESS_TEAM_DOMAIN": "REPLACE.cloudflareaccess.com",
+    "ACCESS_AUD": "REPLACE_WITH_ACCESS_APPLICATION_AUDIENCE",
+    "APP_ORIGIN": "https://apss-dropbox.pages.dev",
+    "BOOTSTRAP_ADMIN_EMAIL": "udiseatp1@gmail.com"
+  },
+  "durable_objects": { "bindings": [{ "name": "REGISTRY", "class_name": "DistrictRegistry" }] },
+  "migrations": [{ "tag": "v1-registry", "new_sqlite_classes": ["DistrictRegistry"] }],
+  "observability": { "enabled": false }
+}

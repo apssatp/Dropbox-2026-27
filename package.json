@@ -1,6 +1,6 @@
 {
   "name": "apss-dropbox-tracking", "version": "1.0.0", "private": true, "type": "module",
-  "scripts": { "dev": "wrangler dev", "preview": "npm run build && node scripts/preview.mjs", "test": "node --test", "test:browser": "npm run build && node scripts/browser-check.mjs", "check": "node --check src/worker.js && node --check src/domain.js && node --check public/app.js", "build": "node scripts/build.mjs", "deploy:worker": "wrangler deploy", "deploy:pages": "npm run build && wrangler pages deploy dist --project-name apss-dropbox" },
+  "scripts": { "dev": "wrangler dev --config wrangler.worker.jsonc", "preview": "npm run build && node scripts/preview.mjs", "test": "node --test", "test:browser": "npm run build && node scripts/browser-check.mjs", "check": "node --check src/worker.js && node --check src/domain.js && node --check public/app.js", "build": "node scripts/build.mjs", "deploy:worker": "wrangler deploy --config wrangler.worker.jsonc", "deploy:pages": "npm run build && wrangler pages deploy dist --project-name apss-dropbox --branch main" },
   "dependencies": { "jose": "^6.1.0", "chart.js": "^4.5.0", "@fortawesome/fontawesome-free": "^7.0.0", "exceljs": "^4.4.0", "jspdf": "^4.2.1" },
   "overrides": { "unzipper": "^0.12.5", "uuid": "^11.1.1" },
   "devDependencies": { "wrangler": "^4.0.0", "playwright": "^1.56.0" },
